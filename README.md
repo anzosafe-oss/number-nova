@@ -1,4 +1,4 @@
-# Number Nova v1.0.2
+# Number Nova v1.0.3
 
 Joc de îmbinare a numerelor pentru PC și telefon. Alege o coloană sau folosește tastele 1–5; P pune jocul pe pauză. Ciocan, Switch și Back folosesc monedele câștigate în joc.
 
