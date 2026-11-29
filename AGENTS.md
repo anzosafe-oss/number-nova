@@ -1,0 +1,3 @@
+# Number Nova
+
+Prioritize quality, stability and the user experience. Start investigations in this repository; consult other MyApps repositories only for a specific dependency or requested comparison. Preserve existing mechanics and visual conventions. Never ship test accounts or demonstration records. Run the relevant tests before publishing. Public clients must contain only publishable Supabase keys; all player records require owner-scoped RLS. Keep this file and PROJECT.md accurate as the app changes. Do not publish to another host or change visibility without user authorization.

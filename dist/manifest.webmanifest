@@ -1,0 +1,10 @@
+{
+  "id":"./", "name":"Number Nova", "short_name":"Number Nova",
+  "description":"Unește blocurile, creează numere mai mari și salvează-ți progresul.",
+  "start_url":"./", "scope":"./", "display":"standalone",
+  "background_color":"#0b101b", "theme_color":"#0b101b", "lang":"ro",
+  "icons":[
+    {"src":"assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
