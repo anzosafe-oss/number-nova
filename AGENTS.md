@@ -3,3 +3,5 @@
 Prioritize quality, stability and the user experience. Start investigations in this repository; consult other MyApps repositories only for a specific dependency or requested comparison. Preserve existing mechanics and visual conventions. Never ship test accounts or demonstration records. Run the relevant tests before publishing. Public clients must contain only publishable Supabase keys; all player records require owner-scoped RLS. Keep this file and PROJECT.md accurate as the app changes. Do not publish to another host or change visibility without user authorization.
 
 Mobile layout: keep the header and bottom next-piece controls visible in the viewport, with no page scroll. Resize the board proportionally; preserve canvas pointer coordinates. Account dialogs may scroll when the keyboard is open.
+
+For iOS, keep the body fixed and the header relative, isolated and opaque (Anonymous implementation). Avoid sticky compositing on the header. Version checks must preserve the current round, wait for a stable game/cloud save and avoid reload loops or clearing storage.

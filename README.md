@@ -1,4 +1,4 @@
-# Number Nova v1.0.1
+# Number Nova v1.0.2
 
 Joc de îmbinare a numerelor pentru PC și telefon. Alege o coloană sau folosește tastele 1–5; P pune jocul pe pauză. Ciocan, Switch și Back folosesc monedele câștigate în joc.
 
@@ -15,3 +15,5 @@ Fără cont, progresul se păstrează în browser. Conectarea opțională prin e
 Clientul folosește doar cheia publică Supabase și politici RLS pentru datele utilizatorului. Nu există clasament public; scorurile sunt gestionate de client, deci nu sunt potrivite pentru competiții cu premii.
 
 SDK Supabase JS 2.86.0 inclus local în vendor (licență MIT), sursă: https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.86.0/dist/umd/supabase.min.js.
+
+La deschidere și revenire în aplicație, versiunea este verificată automat. Actualizarea se aplică după salvarea rundei curente. Fără conexiune, jocul continuă cu versiunea deja încărcată. La fiecare publicare se actualizează meta app-version, version.json și parametrii versiunii din scripturi.

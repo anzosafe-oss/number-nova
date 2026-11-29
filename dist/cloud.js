@@ -48,7 +48,7 @@
     }catch(error){if(run===epoch){status('Nu am putut încărca salvarea. Reîncearcă pentru a continua în cont.');$('cloudReload').hidden=false;}}
     finally{if(run===epoch)game.lock(!!user&&!ready);}
   }
-  window.NumberNovaCloud={queueSave:schedule};
+  window.NumberNovaCloud={queueSave:schedule,prepareUpdate:async()=>{if(opening||saving||!ready)return false;if(!user)return true;await flush();return ready&&!dirty&&!saving}};
   $('account').onclick=()=>{if(!game.isStable())return;game.lock(true);$('accountModal').showModal();};
   function closeAccount(){ $('accountModal').close();game.lock(!!user&&!ready);$('authPassword').value=''; }
   $('accountClose').onclick=closeAccount;
