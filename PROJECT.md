@@ -11,3 +11,5 @@ Version 1.0.1: fixed viewport shell, stationary top panel, board sized to remain
 Version 1.0.2: reuse Anonymous fixed-body/relative opaque header, compact title/account/status area, remove mobile hint/footer to enlarge the board, no dvh height on the main shell. updates.js checks version.json without caching on launch, pageshow, resume and online; verifies the new HTML before reloading versioned assets. It checkpoints local state and flushes account saves before navigating; busy rounds, open dialogs, offline saves and failed requests defer the update.
 
 Version 1.0.3: compact header with three stats, move cloud status into account dialog, put next-piece preview and all tools in one bottom bar. New game remains in the pause dialog. Opaque iOS status bar. Responsive logical canvas height fills tall screens without stretching tiles. Full-device simulation covers 402×874 (59/34 insets) and 375×812 (44/34).
+
+Version 1.0.4: disable double-tap zoom on the viewport and controls using touch-action:manipulation; canvas retains touch-action:none. Remove the separate solid header/top-panel background so the existing app gradient continues behind it.
