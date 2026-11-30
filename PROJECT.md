@@ -13,3 +13,5 @@ Version 1.0.2: reuse Anonymous fixed-body/relative opaque header, compact title/
 Version 1.0.3: compact header with three stats, move cloud status into account dialog, put next-piece preview and all tools in one bottom bar. New game remains in the pause dialog. Opaque iOS status bar. Responsive logical canvas height fills tall screens without stretching tiles. Full-device simulation covers 402×874 (59/34 insets) and 375×812 (44/34).
 
 Version 1.0.4: disable double-tap zoom on the viewport and controls using touch-action:manipulation; canvas retains touch-action:none. Remove the separate solid header/top-panel background so the existing app gradient continues behind it.
+
+Version 1.0.5: CSS alone did not stop double-tap zoom on the user’s iPhone. touch.js cancels native tap defaults with a non-passive touchend listener, forwards one click to controls and keeps canvas pointerdown unchanged. Swipes, multitouch, long presses and editable fields are excluded.

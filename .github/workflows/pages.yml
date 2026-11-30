@@ -30,6 +30,7 @@ jobs:
           node tests/cloud.cjs
           node tests/updates.cjs
           node tests/layout.cjs
+          node tests/touch.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
