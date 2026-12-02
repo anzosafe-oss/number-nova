@@ -31,6 +31,7 @@ jobs:
           node tests/updates.cjs
           node tests/layout.cjs
           node tests/touch.cjs
+          node tests/scoring.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

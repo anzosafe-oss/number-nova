@@ -9,3 +9,5 @@ For iOS, keep the body fixed and the header relative and isolated, with the appl
 Layout QA must include full iPhone dimensions with explicit status-bar and home-indicator safe areas, not only a reduced iframe. Check title readability, full board, next piece and tool bar visually.
 
 Spawn retirement starts at a claimed 2048 tile for value 2 and doubles thereafter (claimed V retires values <= V/1024 only when absent from the board). Preserve saved rounds and queue normalization.
+
+Score version 2 awards log2(resulting tile)-1 points per merge group. Keep legacy score/record archived in saved state, separate from the new scores.

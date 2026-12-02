@@ -40,5 +40,5 @@ handlers.touchstart.fn(event(canvas,1400,[point,point]));
 const multi=event(canvas,1450,[],[point,point]);handlers.touchend.fn(multi);
 assert.equal(multi.prevented,false);
 const double=event(canvas,1600,[]);handlers.dblclick.fn(double);assert.ok(double.prevented);
-assert.ok(fs.readFileSync('dist/index.html','utf8').includes('src="touch.js?v=1.0.6"'));
+assert.ok(fs.readFileSync('dist/index.html','utf8').includes('src="touch.js?v=1.0.7"'));
 console.log('Passed: native tap cancellation, rapid board taps, one control activation per tap, disabled controls, editable fields, scrolling and multitouch.');
