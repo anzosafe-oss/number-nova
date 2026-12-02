@@ -4,7 +4,7 @@ const nodes=new Map(),saved=new Map();function el(id){if(!nodes.has(id))nodes.se
 const env={document:{querySelector:()=>el('canvas'),getElementById:el,addEventListener(){}},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},setTimeout:f=>{f()},requestAnimationFrame:()=>{}};env.window=env;vm.createContext(env);vm.runInContext(code,env);const run=s=>vm.runInContext(s,env);
 (async()=>{
 assert.deepEqual(Array.from(run('spawnValues()')),[2,4,8,16]);
-for(const [peak,min,max]of [[512,4,64],[1024,8,128],[2048,16,256],[4096,32,512],[8192,64,1024],[16384,128,2048],[32768,256,4096],[65536,512,8192]]){
+for(const [peak,min,max]of [[512,2,64],[1024,2,128],[2048,4,256],[4096,8,512],[8192,16,1024],[16384,32,2048],[32768,64,4096],[65536,128,8192]]){
 run(`board=[[${peak}],[],[],[],[]];roundStage=${peak}`);const values=Array.from(run('spawnValues()'));assert.equal(values[0],min);assert.equal(values.at(-1),max);
 for(let i=0;i<1000;i++)assert.ok(values.includes(run('rand()')));
 }
@@ -13,7 +13,7 @@ for(const option of options){const before=options.slice(0,options.indexOf(option
 run('Math.random=()=>.5;current=32;next=2;coins=20;switchBlock()');assert.ok(run('spawnValues().includes(current)&&current!==32'));assert.equal(run('coins'),10);run('normalizeNext()');assert.equal(run('next'),2,'small queued piece retained');
 run('board=[[2],[],[],[],[]]');assert.equal(run('spawnValues().at(-1)'),512,'level survives destruction');run('reset()');assert.equal(run('spawnValues().at(-1)'),16,'new round range');
 
-for(const [stage,value] of Array.from({length:22},(_,i)=>[2**(i+9),2**(i+1)])){
+for(const [stage,value] of Array.from({length:22},(_,i)=>[2**(i+11),2**(i+1)])){
 run(`roundStage=${stage/2};board=[[${stage}],[],[],[],[]]`);assert.ok(run(`spawnValues().includes(${value})`),'available before reward');
 run(`roundStage=${stage};current=${value};next=${value}`);assert.ok(!run(`spawnValues().includes(${value})`),'absent small value excluded at threshold');
 run('normalizeQueue()');assert.notEqual(run('current'),value);assert.notEqual(run('next'),value);
@@ -24,5 +24,5 @@ run('goBack()');assert.ok(run(`board[1].includes(${value})`),'undo restores smal
 run('roundStage=2048;board=[[2048],[2],[4],[8],[]]');assert.deepEqual(Array.from(run('spawnValues()')).slice(0,3),[2,4,8]);
 run('roundStage=2**30;board=[[2**30],[2],[16],[64],[]]');for(const value of [2,16,64])assert.ok(run(`spawnValues().includes(${value})`),'old small blocks stay available while on board');
 run('reset()');assert.deepEqual(Array.from(run('spawnValues()')),[2,4,8,16]);
-console.log('Passed: all 22 thresholds from 512 to 1B, board exceptions, current/next queue, hammer, undo, reset, weighted generation.');
+console.log('Passed: all 22 thresholds from 2k to 4B, board exceptions, current/next queue, hammer, undo, reset, weighted generation.');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -2,7 +2,7 @@
 
 Single-player number merge game. Static app in dist; GitHub Pages uploads dist using one workflow. Selected branding: Cosmic 512 (variant 4). Supabase project: MyGames (caajrctjlxehhofuwhag); player state table: public.number_nova_progress. Guest play remains available locally. Optional email/password accounts synchronize an individual saved round, best score, coins and unlocked level. No leaderboard.
 
-Rule: after claiming a value V, numbers <= V/256 can spawn only if they remain on the board. New round resets stage progression. Keep queue normalization, hammer and Back consistent.
+Rule: after claiming a value V, numbers <= V/1024 can spawn only if they remain on the board. New round resets stage progression. Keep queue normalization, hammer and Back consistent.
 
 Validation: node tests/spawn.cjs; node tests/levels.cjs; node tests/tools.cjs; node tests/merges.cjs; node tests/cloud.cjs; node tests/updates.cjs; node tests/layout.cjs.
 
@@ -15,3 +15,5 @@ Version 1.0.3: compact header with three stats, move cloud status into account d
 Version 1.0.4: disable double-tap zoom on the viewport and controls using touch-action:manipulation; canvas retains touch-action:none. Remove the separate solid header/top-panel background so the existing app gradient continues behind it.
 
 Version 1.0.5: CSS alone did not stop double-tap zoom on the user’s iPhone. touch.js cancels native tap defaults with a non-passive touchend listener, forwards one click to controls and keeps canvas pointerdown unchanged. Swipes, multitouch, long presses and editable fields are excluded.
+
+Version 1.0.6: delay small-tile retirement fourfold: 2 at 2k, 4 at 4k, 8 at 8k, 16 at 16k and continue doubling. Existing board exceptions and saved rounds remain supported.
