@@ -3,7 +3,7 @@
   'use strict';
   const $ = id => document.getElementById(id), game = window.NumberNova;
   const client = window.supabase?.createClient('https://caajrctjlxehhofuwhag.supabase.co', 'sb_publishable_9MJ6QZaJ13nfuwYJyLZSmA_WAh0Rret', {
-    auth: {storageKey:'number-nova-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}
+    auth: {storageKey:'ai-games-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}
   });
   let user=null,ready=false,saving=false,dirty=false,revision=null,timer,epoch=0,opening=false;
   const status = text => { $('cloudStatus').textContent=text; };
@@ -91,7 +91,7 @@
   client.auth.onAuthStateChange((event,session)=>{
     if(opening||event==='INITIAL_SESSION')return;
     if(event==='SIGNED_OUT'&&user)setTimeout(()=>loadUser(null),0);
-    else if(event==='SIGNED_IN'&&session?.user?.id!==user?.id)setTimeout(()=>loadUser(session.user),0);
+    else if (event === 'SIGNED_IN' && session?.user && session.user.id!==user?.id)setTimeout(()=>loadUser(session.user),0);
   });
   game.lock(true);
   client.auth.getSession().then(({data,error})=>{if(error)throw error;return loadUser(data.session?.user??null);}).catch(()=>{status('Conectarea este indisponibilă. Jocul continuă local.');game.lock(false);});

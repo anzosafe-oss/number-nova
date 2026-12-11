@@ -19,3 +19,5 @@ Version 1.0.5: CSS alone did not stop double-tap zoom on the user’s iPhone. to
 Version 1.0.6: delay small-tile retirement fourfold: 2 at 2k, 4 at 4k, 8 at 8k, 16 at 16k and continue doubling. Existing board exceptions and saved rounds remain supported.
 
 Version 1.0.7: score uses the resulting tile tier: 4=1, 8=2, 16=3, 2048=10 points per resolved group, including cascades. New scoring starts at zero for legacy rounds; board, coins and progression remain, old score/record are archived in legacyScores. Export scoreVersion=2 and store the local best in numberNovaBestV2 to avoid mixing formulas.
+
+Version 1.0.8: reuse the AI Games MyGames session on the same origin. In-browser sign-out applies to the shared session.
